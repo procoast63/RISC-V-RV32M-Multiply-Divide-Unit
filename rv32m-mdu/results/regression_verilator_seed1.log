@@ -1,0 +1,27 @@
+[directed] 1152 corner-case ops done, errors so far 0
+[fusion]   21152 ops done, errors so far 0
+[random]   1021152 ops done, errors so far 0
+[golden]   100000 Python-model vectors checked, errors so far 0
+
+Latency profile (cycles from accept to out_valid):
+  DIVU latency, uniform 32-bit         : avg 4.17 cycles over 20000 ops (no early exit would be 35)
+  DIVU latency, log-uniform magnitude  : avg 8.70 cycles over 20000 ops (no early exit would be 35)
+
+Per-op latency (all ops above):
+  MUL     n=137197   min 19  avg  19.00  max 19
+  MULH    n=137891   min 19  avg  19.00  max 19
+  MULHSU  n=137448   min 19  avg  19.00  max 19
+  MULHU   n=137586   min 19  avg  19.00  max 19
+  DIV     n=144091   min 1   avg   9.30  max 35
+  DIVU    n=180954   min 1   avg   8.24  max 35
+  REM     n=141752   min 1   avg   9.28  max 35
+  REMU    n=144233   min 1   avg   8.70  max 35
+
+Functional coverage: 91 / 91 bins hit
+  op x sign(rs1) x sign(rs2) : 72 bins | div-by-zero : 4 | overflow : 2
+  fusion : 4 | rs1 = -2^31 : 8 | back-pressure : 1
+  fused ops: DIV 1972  DIVU 1961  REM 1959  REMU 1956 | back-pressure stalls 496889
+
+TOTAL: 1161152 operations checked, 0 errors
+RESULT: ALL PASS
+- tb/tb_rv32m_mdu.sv:338: Verilog $finish

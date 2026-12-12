@@ -1,0 +1,27 @@
+[directed] 1152 corner-case ops done, errors so far 0
+[fusion]   21152 ops done, errors so far 0
+[random]   41152 ops done, errors so far 0
+[golden]   100000 Python-model vectors checked, errors so far 0
+
+Latency profile (cycles from accept to out_valid):
+  DIVU latency, uniform 32-bit         : avg 4.17 cycles over 20000 ops (no early exit would be 35)
+  DIVU latency, log-uniform magnitude  : avg 8.79 cycles over 20000 ops (no early exit would be 35)
+
+Per-op latency (all ops above):
+  MUL     n=  15228  min 19  avg  19.00  max 19
+  MULH    n=  15193  min 19  avg  19.00  max 19
+  MULHSU  n=  15128  min 19  avg  19.00  max 19
+  MULHU   n=  15084  min 19  avg  19.00  max 19
+  DIV     n=  21136  min  1  avg   8.28  max 35
+  DIVU    n=  59172  min  1  avg   6.71  max 35
+  REM     n=  19094  min  1  avg   8.15  max 35
+  REMU    n=  21117  min  1  avg   7.37  max 35
+
+Functional coverage: 91 / 91 bins hit
+  op x sign(rs1) x sign(rs2) : 72 bins | div-by-zero : 4 | overflow : 2
+  fusion : 4 | rs1 = -2^31 : 8 | back-pressure : 1
+  fused ops: DIV 1960  DIVU 1960  REM 1963  REMU 1960 | back-pressure stalls 77388
+
+TOTAL: 181152 operations checked, 0 errors
+RESULT: ALL PASS
+tb/tb_rv32m_mdu.sv:338: $finish called at 24746920000 (1ps)

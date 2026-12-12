@@ -1,0 +1,5 @@
+# Open-source synthesis estimate for Xilinx 7-series (Artix-7) with Yosys.
+# Vivado gives the exact numbers: run scripts/vivado_synth.tcl.
+read_verilog rtl/rv32m_mdu.v
+synth_xilinx -top rv32m_mdu -family xc7 -flatten
+stat
