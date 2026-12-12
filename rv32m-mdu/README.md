@@ -20,7 +20,7 @@ A RISC-V **RV32M** execution unit in Verilog that runs all 8 M-extension instruc
 | Area (Yosys, Artix-7) | ~1,031 LUTs, 450 flip-flops, 87 CARRY4, **0 DSPs** |
 
 Logs: [`results/regression_verilator_seed1.log`](results/regression_verilator_seed1.log), [`results/regression_icarus_seed7.log`](results/regression_icarus_seed7.log), [`results/yosys_synth.log`](results/yosys_synth.log).
-For exact Vivado utilisation and Fmax, run `scripts/vivado_synth.tcl` (see below).
+For exact Vivado utilisation and Fmax, run `scripts/vivado_synth.tcl`.
 
 ## Design
 
@@ -83,42 +83,3 @@ The testbench is `tb/tb_rv32m_mdu.sv`. It runs five phases, and a scoreboard com
 | result changes while stalled | yes |
 
 `model/algo_model.py` is a cycle-level Python model of both algorithms. It checks the register widths and iteration counts against the spec model on about 400k vectors; this was done before any RTL was written.
-
-## Run it
-
-**Windows (Icarus Verilog + Python):**
-```
-scripts\run_sim.bat 20000 1
-```
-**Linux / WSL (Verilator, about 1M operations in a few seconds):**
-```
-scripts/run_verilator.sh 1000000 1
-```
-**Vivado utilisation and timing (Artix-7, 100 MHz target):**
-```
-vivado -mode batch -source scripts/vivado_synth.tcl
-```
-**Python model self-check:**
-```
-cd model && python algo_model.py
-```
-Testbench options: `+N=<random ops> +SEED=<n> +VEC=<golden file> +READY_PCT=<0-100>`
-
-## Repository layout
-
-```
-rtl/      rv32m_mdu.v           the design
-tb/       tb_rv32m_mdu.sv       self-checking SystemVerilog testbench
-model/    rv32m_ref.py          spec reference model
-          algo_model.py         cycle-level model of Booth + non-restoring division
-          gen_vectors.py        golden vector generator
-scripts/  run_sim.bat, run_verilator.sh, synth_yosys.ys, vivado_synth.tcl
-results/  regression and synthesis logs
-```
-
-## Possible extensions
-
-- Radix-4 SRT division (2 quotient bits per cycle)
-- Pipelined Booth multiplier using the Artix-7 DSP48 blocks, compared with this LUT-only version
-- An early exit for the multiplier when the remaining multiplier bits are all sign bits
-- Integration as the M-extension unit of a small RV32IM core
